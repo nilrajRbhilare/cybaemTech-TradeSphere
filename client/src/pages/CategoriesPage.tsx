@@ -72,7 +72,7 @@ export default function CategoriesPage() {
               {...cat}
               onClick={() => {
                 console.log('Category clicked:', cat.name);
-                setLocation('/search');
+                setLocation(`/category/${encodeURIComponent(cat.name)}`);
               }}
             />
           ))}

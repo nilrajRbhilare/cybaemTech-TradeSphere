@@ -3,17 +3,19 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useLocation } from "wouter";
+import { useToast } from "@/hooks/use-toast";
 
 export default function ProfilePage() {
   const [, setLocation] = useLocation();
+  const { toast } = useToast();
 
   const menuItems = [
-    { icon: ShoppingBag, label: 'My Orders', badge: '3', onClick: () => console.log('My Orders') },
-    { icon: Heart, label: 'Saved Products', badge: '12', onClick: () => console.log('Saved Products') },
-    { icon: FileText, label: 'RFQ & Quotes', badge: '5', onClick: () => console.log('RFQ & Quotes') },
-    { icon: User, label: 'Account Settings', onClick: () => console.log('Account Settings') },
-    { icon: Settings, label: 'Preferences', onClick: () => console.log('Preferences') },
-    { icon: HelpCircle, label: 'Help & Support', onClick: () => console.log('Help & Support') },
+    { icon: ShoppingBag, label: 'My Orders', badge: '3', onClick: () => toast({ title: 'My Orders', description: 'Order history feature coming soon!' }) },
+    { icon: Heart, label: 'Saved Products', badge: '12', onClick: () => toast({ title: 'Saved Products', description: 'View your saved products feature coming soon!' }) },
+    { icon: FileText, label: 'RFQ & Quotes', badge: '5', onClick: () => toast({ title: 'RFQ & Quotes', description: 'Manage your RFQs and quotes feature coming soon!' }) },
+    { icon: User, label: 'Account Settings', onClick: () => toast({ title: 'Account Settings', description: 'Update your account settings feature coming soon!' }) },
+    { icon: Settings, label: 'Preferences', onClick: () => toast({ title: 'Preferences', description: 'Manage your preferences feature coming soon!' }) },
+    { icon: HelpCircle, label: 'Help & Support', onClick: () => toast({ title: 'Help & Support', description: 'Contact support feature coming soon!' }) },
   ];
 
   const stats = [
@@ -46,7 +48,7 @@ export default function ProfilePage() {
               <div className="flex-1">
                 <h2 className="text-xl font-bold mb-1">John Doe</h2>
                 <p className="text-sm text-muted-foreground">john.doe@example.com</p>
-                <Button variant="outline" size="sm" className="mt-2" onClick={() => console.log('Edit profile')}>
+                <Button variant="outline" size="sm" className="mt-2" onClick={() => toast({ title: 'Edit Profile', description: 'Edit profile feature coming soon!' })}>
                   Edit Profile
                 </Button>
               </div>
@@ -93,7 +95,7 @@ export default function ProfilePage() {
         <Button
           variant="outline"
           className="w-full text-destructive hover:bg-destructive/10"
-          onClick={() => console.log('Logout')}
+          onClick={() => toast({ title: 'Logout', description: 'You have been logged out successfully!' })}
           data-testid="button-logout"
         >
           <LogOut className="h-4 w-4 mr-2" />

@@ -8,6 +8,7 @@ import VerifiedBadge from "@/components/VerifiedBadge";
 import ProductCard from "@/components/ProductCard";
 import { useState } from "react";
 import { useLocation, useParams } from "wouter";
+import { getProductById, products } from "@shared/data";
 
 export default function ProductDetailPage() {
   const params = useParams();
@@ -17,67 +18,25 @@ export default function ProductDetailPage() {
   const [quantity, setQuantity] = useState(100);
   const [isSaved, setIsSaved] = useState(false);
 
-  // Mock data - in real app this would come from API
-  const product = {
-    id: productId,
-    name: "Premium Wireless Bluetooth Speaker with HD Sound Quality",
-    images: [
-      'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=800',
-      'https://images.unsplash.com/photo-1545454675-3531b543be5d?w=800',
-      'https://images.unsplash.com/photo-1589003077984-894e133dabab?w=800',
-    ],
-    price: { min: 15.50, max: 22.00, currency: '$' },
-    moq: 100,
-    rating: 4.8,
-    reviews: 2847,
-    orders: 5420,
-    supplier: {
-      id: '1',
-      name: 'Tech Electronics Manufacturing Co., Ltd',
-      location: 'Shenzhen, Guangdong, China',
-      verified: true,
-      gold: true,
-      responseRate: 98,
-      responseTime: '< 2 hours',
-      products: 1250,
-    },
-    specifications: [
-      { label: 'Brand Name', value: 'TechSound Pro' },
-      { label: 'Model Number', value: 'TS-BT500' },
-      { label: 'Bluetooth Version', value: '5.0' },
-      { label: 'Battery Capacity', value: '2000mAh' },
-      { label: 'Playtime', value: '10-12 hours' },
-      { label: 'Speaker Output', value: '20W' },
-      { label: 'Waterproof Rating', value: 'IPX7' },
-      { label: 'Material', value: 'ABS + Aluminum' },
-    ],
-    features: [
-      '360° Surround Sound Technology',
-      'Deep Bass Enhancement',
-      'Built-in Microphone for Calls',
-      'Multi-device Pairing',
-      'USB-C Fast Charging',
-      'LED Light Effects',
-    ],
-    shipping: {
-      leadTime: '15-20 days',
-      methods: 'Sea Freight, Air Freight, Express',
-      port: 'Shenzhen Port',
-    },
-    certifications: ['CE', 'FCC', 'RoHS', 'ISO9001'],
-    description: "Premium quality Bluetooth speaker designed for superior audio performance. Features advanced DSP technology for crystal clear sound and deep bass. Perfect for outdoor activities, home entertainment, and professional use. Durable construction with waterproof design ensures long-lasting performance in any environment.",
-  };
+  const product = getProductById(productId);
 
-  const relatedProducts = [
-    { id: '2', image: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400', name: 'Portable Power Bank', price: { min: 12.50, max: 18.00 }, moq: 200, supplier: { name: 'Power Solutions Ltd', verified: true }, rating: 4.6, orders: 3200 },
-    { id: '3', image: 'https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=400', name: 'Wireless Earbuds Pro', price: { min: 25.00, max: 35.00 }, moq: 50, supplier: { name: 'Audio Tech Inc', gold: true }, rating: 4.9, orders: 4100 },
-  ];
+  if (!product) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <p className="text-muted-foreground">Product not found</p>
+      </div>
+    );
+  }
+
+  const relatedProducts = products
+    .filter(p => p.category === product.category && p.id !== product.id)
+    .slice(0, 2);
 
   const priceRange = [
-    { qty: '100-499', price: 22.00 },
-    { qty: '500-999', price: 18.50 },
-    { qty: '1000-4999', price: 16.00 },
-    { qty: '5000+', price: 15.50 },
+    { qty: '100-499', price: product.price.max },
+    { qty: '500-999', price: product.price.max * 0.85 },
+    { qty: '1000-4999', price: product.price.max * 0.73 },
+    { qty: '5000+', price: product.price.min },
   ];
 
   return (
@@ -217,7 +176,7 @@ export default function ProductDetailPage() {
         </div>
 
         {/* Supplier Info */}
-        <Card className="hover-elevate cursor-pointer" onClick={() => console.log('View supplier profile')}>
+        <Card className="hover-elevate cursor-pointer" onClick={() => setLocation(`/supplier/${product.supplier.id}`)}>
           <CardContent className="p-4">
             <div className="flex items-start gap-3">
               <Avatar className="h-12 w-12">
@@ -360,11 +319,18 @@ export default function ProductDetailPage() {
         <div>
           <h3 className="font-semibold text-lg mb-4">Related Products</h3>
           <div className="grid grid-cols-2 gap-3">
-            {relatedProducts.map((product) => (
+            {relatedProducts.map((p) => (
               <ProductCard
-                key={product.id}
-                {...product}
-                onClick={() => console.log('Product clicked:', product.id)}
+                key={p.id}
+                id={p.id}
+                image={p.images[0]}
+                name={p.name}
+                price={p.price}
+                moq={p.moq}
+                supplier={p.supplier}
+                rating={p.rating}
+                orders={p.orders}
+                onClick={() => setLocation(`/product/${p.id}`)}
               />
             ))}
           </div>

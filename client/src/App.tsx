@@ -9,6 +9,8 @@ import SearchPage from "@/pages/SearchPage";
 import MessagesPage from "@/pages/MessagesPage";
 import ProductDetailPage from "@/pages/ProductDetailPage";
 import CategoriesPage from "@/pages/CategoriesPage";
+import CategoryProductsPage from "@/pages/CategoryProductsPage";
+import SupplierProfilePage from "@/pages/SupplierProfilePage";
 import ProfilePage from "@/pages/ProfilePage";
 import Header from "@/components/Header";
 import BottomNav from "@/components/BottomNav";
@@ -52,6 +54,8 @@ function Router() {
                            !location.startsWith("/messages") && 
                            !location.startsWith("/product/") &&
                            !location.startsWith("/categories") &&
+                           !location.startsWith("/category/") &&
+                           !location.startsWith("/supplier/") &&
                            !location.startsWith("/profile");
 
   return (
@@ -77,6 +81,8 @@ function Router() {
           <Route path="/messages" component={MessagesPage} />
           <Route path="/product/:id" component={ProductDetailPage} />
           <Route path="/categories" component={CategoriesPage} />
+          <Route path="/category/:category" component={CategoryProductsPage} />
+          <Route path="/supplier/:id" component={SupplierProfilePage} />
           <Route path="/profile" component={ProfilePage} />
           <Route component={NotFound} />
         </Switch>

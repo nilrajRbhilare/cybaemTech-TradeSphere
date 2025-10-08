@@ -4,10 +4,32 @@ import ChatListItem from "@/components/ChatListItem";
 import ChatMessage from "@/components/ChatMessage";
 import ChatInput from "@/components/ChatInput";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
+import { useToast } from "@/hooks/use-toast";
+
+interface Message {
+  id: string;
+  content: string;
+  timestamp: Date;
+  isSent: boolean;
+  isRead?: boolean;
+}
 
 export default function MessagesPage() {
   const [selectedChat, setSelectedChat] = useState<string | null>(null);
+  const [chatMessages, setChatMessages] = useState<Record<string, Message[]>>({
+    '1': [
+      { id: '1', content: "Hello, I'm interested in your LED lighting products. What's your MOQ?", timestamp: new Date(Date.now() - 15 * 60 * 1000), isSent: true, isRead: true },
+      { id: '2', content: "Hello! Thank you for your inquiry. Our MOQ for LED panels is 100 pieces.", timestamp: new Date(Date.now() - 12 * 60 * 1000), isSent: false },
+      { id: '3', content: "We offer bulk discounts for orders over 500 units. Would you like to discuss pricing?", timestamp: new Date(Date.now() - 12 * 60 * 1000), isSent: false },
+      { id: '4', content: "Yes, I'm interested in ordering 1000 units. Can you send me a detailed quote?", timestamp: new Date(Date.now() - 8 * 60 * 1000), isSent: true, isRead: true },
+      { id: '5', content: "Certainly! I'll prepare a quote for you right away.", timestamp: new Date(Date.now() - 5 * 60 * 1000), isSent: false },
+    ],
+    '2': [],
+    '3': [],
+  });
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const { toast } = useToast();
 
   const chats = [
     { id: '1', name: 'Tech Electronics Co.', lastMessage: 'Thank you for your inquiry...', timestamp: new Date(Date.now() - 5 * 60 * 1000), unread: 2, online: true },
@@ -15,13 +37,52 @@ export default function MessagesPage() {
     { id: '3', name: 'Precision Manufacturing', lastMessage: 'The samples have been shipped', timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000), unread: 1, online: true },
   ];
 
-  const messages = [
-    { id: '1', content: "Hello, I'm interested in your LED lighting products. What's your MOQ?", timestamp: new Date(Date.now() - 15 * 60 * 1000), isSent: true, isRead: true },
-    { id: '2', content: "Hello! Thank you for your inquiry. Our MOQ for LED panels is 100 pieces.", timestamp: new Date(Date.now() - 12 * 60 * 1000), isSent: false },
-    { id: '3', content: "We offer bulk discounts for orders over 500 units. Would you like to discuss pricing?", timestamp: new Date(Date.now() - 12 * 60 * 1000), isSent: false },
-    { id: '4', content: "Yes, I'm interested in ordering 1000 units. Can you send me a detailed quote?", timestamp: new Date(Date.now() - 8 * 60 * 1000), isSent: true, isRead: true },
-    { id: '5', content: "Certainly! I'll prepare a quote for you right away.", timestamp: new Date(Date.now() - 5 * 60 * 1000), isSent: false },
-  ];
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [chatMessages, selectedChat]);
+
+  const handleSendMessage = (content: string) => {
+    if (!selectedChat || !content.trim()) return;
+
+    const newMessage: Message = {
+      id: Date.now().toString(),
+      content: content.trim(),
+      timestamp: new Date(),
+      isSent: true,
+      isRead: false,
+    };
+
+    setChatMessages(prev => ({
+      ...prev,
+      [selectedChat]: [...(prev[selectedChat] || []), newMessage]
+    }));
+
+    // Simulate supplier response after 2 seconds
+    setTimeout(() => {
+      const responseMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        content: "Thank you for your message. We will get back to you shortly with the requested information.",
+        timestamp: new Date(),
+        isSent: false,
+      };
+
+      setChatMessages(prev => ({
+        ...prev,
+        [selectedChat]: [...(prev[selectedChat] || []), responseMessage]
+      }));
+
+      toast({
+        title: "New message",
+        description: `${chats.find(c => c.id === selectedChat)?.name} replied`,
+      });
+    }, 2000);
+  };
+
+  const messages = selectedChat ? (chatMessages[selectedChat] || []) : [];
 
   if (selectedChat) {
     const chat = chats.find(c => c.id === selectedChat);
@@ -59,12 +120,13 @@ export default function MessagesPage() {
           {messages.map((msg) => (
             <ChatMessage key={msg.id} {...msg} />
           ))}
+          <div ref={messagesEndRef} />
         </div>
 
         <ChatInput
-          onSend={(msg) => console.log('Send:', msg)}
-          onAttach={() => console.log('Attach')}
-          onVoice={() => console.log('Voice')}
+          onSend={handleSendMessage}
+          onAttach={() => toast({ title: "Attachment", description: "File attachment feature coming soon!" })}
+          onVoice={() => toast({ title: "Voice Message", description: "Voice message feature coming soon!" })}
         />
       </div>
     );
