@@ -1,0 +1,497 @@
+TradeSphere – Full AI Builder Prompt (Complete Version)
+
+
+
+Prompt:
+
+Build a fully interactive, production-ready B2B marketplace mobile app named TradeSphere, inspired by Alibaba.com, using React Native / Expo (or similar cross-platform framework). Ensure the app is visually premium, fully clickable, and functional for demo purposes, with AI enhancements and multi-modal smart features.
+
+
+
+Core Requirements
+
+1. Home Page (Buyer & Supplier Dashboards)
+
+
+
+Fully redesigned like Alibaba’s homepage, optimized for mobile and app view. All elements interactive and dynamic.
+
+
+
+Global Navigation Bar
+
+
+
+Dynamic search bar with text, voice, image AI input
+
+
+
+Category dropdown menu with icons
+
+
+
+Cart, Notifications, and Profile quick icons
+
+
+
+Top Banners
+
+
+
+Auto-scrolling promotional banners with clickable CTAs
+
+
+
+Links open campaigns or product categories
+
+
+
+Category Explorer Section
+
+
+
+Horizontal/grid category browsing
+
+
+
+Category cards clickable → opens filtered product list
+
+
+
+Subcategories open as expandable chips/overlay
+
+
+
+Recommended For You
+
+
+
+AI-generated recommendations based on browsing & RFQs
+
+
+
+Each card opens detailed product view
+
+
+
+Flash Deals / Trending Products
+
+
+
+Countdown timer
+
+
+
+“Buy Now” or “Inquire Now” buttons functional
+
+
+
+Supplier Highlights
+
+
+
+Verified suppliers with badges (Gold, Verified, Premium)
+
+
+
+“Message Supplier” button → opens chat directly
+
+
+
+“View Store” → supplier profile
+
+
+
+Recently Viewed
+
+
+
+Persistent browsing history via AsyncStorage
+
+
+
+AI Trade Insights Widget
+
+
+
+Shows real-time trade trends, top searched categories, popular regions
+
+
+
+TradeSphere AI Assistant (Persistent FAB Button)
+
+
+
+Floating button available on all screens
+
+
+
+Users can ask AI to:
+
+
+
+Find suppliers or buyers
+
+
+
+Compare product prices
+
+
+
+Suggest trending items
+
+
+
+Negotiate prices
+
+
+
+Enhanced with contextual understanding and voice chat support
+
+
+
+Footer Section
+
+
+
+Quick links: About, Contact, Help, Terms, Privacy
+
+
+
+Mini stats (Total Trades, Active Users, etc.)
+
+
+
+User Experience
+
+
+
+All images, titles, and CTAs clickable
+
+
+
+Smooth animations and dynamic horizontal lists
+
+
+
+Works responsively on mobile, tablet, and web
+
+
+
+2. Search Page (Advanced Multi-Modal AI Search)
+
+
+
+Alibaba-inspired universal search, faster, smarter, AI-enhanced.
+
+
+
+Search Input Bar
+
+
+
+Text, voice, and image search (AI-powered visual recognition)
+
+
+
+Autocomplete + recent search history
+
+
+
+Suggested Keywords
+
+
+
+AI-based suggestions as user types
+
+
+
+Search Filters & Sorting
+
+
+
+Filters: Category, Country, Supplier Type, MOQ, Price Range, Certification
+
+
+
+Sort By: Relevance, Newest, Price (Low→High/High→Low), Rating
+
+
+
+Search Results
+
+
+
+Product cards with:
+
+
+
+Image carousel
+
+
+
+Price range
+
+
+
+MOQ
+
+
+
+Verified badge
+
+
+
+Contact Supplier / Save buttons
+
+
+
+Supplier name clickable → opens supplier profile
+
+
+
+AI Smart Refinement
+
+
+
+“Refine Results” chip → AI refines based on user intent
+
+
+
+Voice Search Enhancement
+
+
+
+Real-time audio-to-text recognition
+
+
+
+Instant results on speech end
+
+
+
+Additional Planned AI Feature
+
+
+
+Conversational Search Mode (chat-like interface for complex queries)
+
+
+
+Example: “Find verified suppliers of electric scooters in India under $500 MOQ 10”
+
+
+
+3. Messages & Chat System
+
+
+
+Modern messaging suite, rivaling WhatsApp Business + Alibaba chat.
+
+
+
+Chat List Page
+
+
+
+Active conversations with online/offline status
+
+
+
+Last message preview
+
+
+
+Unread badges, swipe left to delete/archive
+
+
+
+Floating “New Message” button → start chat with buyer/supplier
+
+
+
+Individual Chat Page
+
+
+
+Glassmorphism & gradient message bubbles
+
+
+
+Features:
+
+
+
+Text, emoji, image, and file messages
+
+
+
+Voice messages (record & send)
+
+
+
+Typing indicator
+
+
+
+Message delivery/read status
+
+
+
+Scrollable conversation history with timestamps
+
+
+
+Product card preview inside chat
+
+
+
+Quick Actions:
+
+
+
+“Negotiate Price” → Smart Negotiation Bot
+
+
+
+“View Product” → Product page
+
+
+
+“Schedule Call” → Meeting modal simulation
+
+
+
+AI Chat Assistant Integration
+
+
+
+Suggests auto-replies
+
+
+
+Detects tone (business-friendly)
+
+
+
+Summarizes last chat
+
+
+
+Recommends similar suppliers or products from chat context
+
+
+
+Additional UX
+
+
+
+Animated gradient header (supplier/buyer name, status)
+
+
+
+Swipe-down gesture to minimize chat
+
+
+
+Haptic feedback on send events
+
+
+
+4. AI & Smart Automation
+
+
+
+TradeSphere AI Assistant Upgrades
+
+
+
+Multilingual search understanding
+
+
+
+AI negotiation intelligence (price suggestion based on trends)
+
+
+
+Context-aware recommendations (chat, RFQs, saved items)
+
+
+
+Visual search training (identify products from images)
+
+
+
+Smart lead suggestions for suppliers
+
+
+
+5. Other Pages
+
+
+
+Product Page: clickable carousel, AR preview, saved/RFQ buttons
+
+
+
+RFQ & Quotes: interactive form, My Quotes clickable for negotiation/chat
+
+
+
+Supplier Dashboard & Leads: clickable stats, product CRUD, direct chat access
+
+
+
+6. Design & UX Requirements
+
+
+
+Glassmorphism, gradients, shadows, rounded corners
+
+
+
+Smooth animations and interactive feedback
+
+
+
+Consistent spacing and padding
+
+
+
+Verified badges with checkmarks
+
+
+
+Engagement metrics prominent
+
+
+
+Dark/light theme support
+
+
+
+Professional card layouts, interactive Quick Action Cards, Trade Feed
+
+
+
+8. Final Goals
+
+
+
+Every button, card, and CTA fully clickable
+
+
+
+Smooth animations and modern interactions
+
+
+
+Alibaba-level Home, Search, Messages experience
+
+
+
+AI-powered multi-modal search, negotiation, and chat
+
+
+
+Production-ready for demo, investor pitch, and real-world testing
