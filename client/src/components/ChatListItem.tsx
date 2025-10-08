@@ -25,7 +25,7 @@ export default function ChatListItem({
   
   return (
     <div
-      className="flex items-start gap-3 p-4 cursor-pointer hover-elevate active-elevate-2 border-b last:border-0"
+      className="flex items-start gap-3 p-4 cursor-pointer hover-elevate active-elevate-2 border-b last:border-0 transition-all duration-200"
       onClick={onClick}
       data-testid={`chat-${id}`}
     >

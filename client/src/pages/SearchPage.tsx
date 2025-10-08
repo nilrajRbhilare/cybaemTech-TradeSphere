@@ -6,6 +6,7 @@ import SearchFilters from "@/components/SearchFilters";
 import ProductCard from "@/components/ProductCard";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useState } from "react";
+import { useLocation } from "wouter";
 import speaker from '@assets/generated_images/Bluetooth_speaker_product_photo_f06e4717.png';
 import led from '@assets/generated_images/LED_lighting_products_photo_b8ecdcd3.png';
 import machinery from '@assets/generated_images/Industrial_machinery_parts_photo_4bbcc516.png';
@@ -14,6 +15,7 @@ import textile from '@assets/generated_images/Textile_fabric_rolls_photo_0801b26
 import scooter from '@assets/generated_images/Electric_scooter_product_photo_bee04b4d.png';
 
 export default function SearchPage() {
+  const [, setLocation] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("relevance");
 
@@ -33,7 +35,7 @@ export default function SearchPage() {
     <div className="flex flex-col h-screen" data-testid="page-search">
       <div className="sticky top-0 z-50 bg-background border-b">
         <div className="flex items-center gap-3 p-4">
-          <Button variant="ghost" size="icon" onClick={() => console.log('Back')} data-testid="button-back">
+          <Button variant="ghost" size="icon" onClick={() => setLocation('/')} data-testid="button-back">
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div className="flex-1">
@@ -116,7 +118,7 @@ export default function SearchPage() {
                   <ProductCard
                     key={product.id}
                     {...product}
-                    onClick={() => console.log('Product:', product.id)}
+                    onClick={() => setLocation(`/product/${product.id}`)}
                   />
                 ))}
               </div>

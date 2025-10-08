@@ -22,7 +22,7 @@ interface ProductCardProps {
 
 export default function ProductCard({ id, image, name, price, moq, supplier, rating, orders, onClick }: ProductCardProps) {
   return (
-    <Card className="overflow-hidden cursor-pointer hover-elevate active-elevate-2" onClick={onClick} data-testid={`product-${id}`}>
+    <Card className="overflow-hidden cursor-pointer hover-elevate active-elevate-2 transition-all duration-300 hover:shadow-lg hover:-translate-y-1" onClick={onClick} data-testid={`product-${id}`}>
       <div className="relative aspect-square">
         <img src={image} alt={name} className="w-full h-full object-cover" />
         <Button

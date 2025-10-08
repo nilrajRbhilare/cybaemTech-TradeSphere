@@ -1,4 +1,5 @@
 import { Smartphone, Shirt, Cog, Zap, Package, Wrench } from "lucide-react";
+import { useLocation } from "wouter";
 import PromoBanner from "@/components/PromoBanner";
 import CategoryCard from "@/components/CategoryCard";
 import ProductCard from "@/components/ProductCard";
@@ -15,6 +16,8 @@ import textile from '@assets/generated_images/Textile_fabric_rolls_photo_0801b26
 import scooter from '@assets/generated_images/Electric_scooter_product_photo_bee04b4d.png';
 
 export default function HomePage() {
+  const [, setLocation] = useLocation();
+
   const banners = [
     { id: '1', image: banner1, title: 'Global Trade Solutions', subtitle: 'Connect with verified suppliers worldwide', cta: 'Explore Now' },
     { id: '2', image: banner2, title: 'Electronics & Tech', subtitle: 'Latest innovations in manufacturing', cta: 'View Products' },
@@ -46,14 +49,35 @@ export default function HomePage() {
   return (
     <div className="pb-20" data-testid="page-home">
       <div className="px-4 py-6 space-y-6">
-        <PromoBanner banners={banners} onBannerClick={(b) => console.log('Banner:', b.title)} />
+        <PromoBanner 
+          banners={banners} 
+          onBannerClick={(b) => {
+            console.log('Banner:', b.title);
+            setLocation('/search');
+          }} 
+        />
 
         <section>
-          <h2 className="text-xl font-bold mb-4">Browse Categories</h2>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-xl font-bold">Browse Categories</h2>
+            <button 
+              className="text-sm text-primary font-medium"
+              onClick={() => setLocation('/categories')}
+              data-testid="link-all-categories"
+            >
+              View All
+            </button>
+          </div>
           <div className="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory scrollbar-hide">
             {categories.map((cat, idx) => (
               <div key={idx} className="snap-start">
-                <CategoryCard {...cat} onClick={() => console.log('Category:', cat.name)} />
+                <CategoryCard 
+                  {...cat} 
+                  onClick={() => {
+                    console.log('Category:', cat.name);
+                    setLocation('/search');
+                  }} 
+                />
               </div>
             ))}
           </div>
@@ -69,7 +93,11 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-2 gap-3">
             {trendingProducts.slice(0, 2).map((product) => (
-              <ProductCard key={product.id} {...product} onClick={() => console.log('Product:', product.id)} />
+              <ProductCard 
+                key={product.id} 
+                {...product} 
+                onClick={() => setLocation(`/product/${product.id}`)} 
+              />
             ))}
           </div>
         </section>
@@ -78,7 +106,11 @@ export default function HomePage() {
           <h2 className="text-xl font-bold mb-4">Recommended For You</h2>
           <div className="grid grid-cols-2 gap-3">
             {trendingProducts.map((product) => (
-              <ProductCard key={product.id} {...product} onClick={() => console.log('Product:', product.id)} />
+              <ProductCard 
+                key={product.id} 
+                {...product} 
+                onClick={() => setLocation(`/product/${product.id}`)} 
+              />
             ))}
           </div>
         </section>
@@ -90,7 +122,10 @@ export default function HomePage() {
               <SupplierCard
                 key={supplier.id}
                 {...supplier}
-                onMessage={() => console.log('Message:', supplier.name)}
+                onMessage={() => {
+                  console.log('Message:', supplier.name);
+                  setLocation('/messages');
+                }}
                 onViewStore={() => console.log('Store:', supplier.name)}
               />
             ))}
@@ -103,7 +138,11 @@ export default function HomePage() {
           <h2 className="text-xl font-bold mb-4">Recently Viewed</h2>
           <div className="grid grid-cols-2 gap-3">
             {[trendingProducts[2], trendingProducts[3]].map((product) => (
-              <ProductCard key={product.id} {...product} onClick={() => console.log('Product:', product.id)} />
+              <ProductCard 
+                key={product.id} 
+                {...product} 
+                onClick={() => setLocation(`/product/${product.id}`)} 
+              />
             ))}
           </div>
         </section>

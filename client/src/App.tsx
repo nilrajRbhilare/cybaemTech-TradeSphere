@@ -7,6 +7,9 @@ import NotFound from "@/pages/not-found";
 import HomePage from "@/pages/HomePage";
 import SearchPage from "@/pages/SearchPage";
 import MessagesPage from "@/pages/MessagesPage";
+import ProductDetailPage from "@/pages/ProductDetailPage";
+import CategoriesPage from "@/pages/CategoriesPage";
+import ProfilePage from "@/pages/ProfilePage";
 import Header from "@/components/Header";
 import BottomNav from "@/components/BottomNav";
 import FloatingAIButton from "@/components/FloatingAIButton";
@@ -21,6 +24,8 @@ function Router() {
     if (location === "/") return "home";
     if (location === "/search") return "search";
     if (location === "/messages") return "messages";
+    if (location === "/categories") return "categories";
+    if (location === "/profile") return "profile";
     return "home";
   };
 
@@ -29,36 +34,50 @@ function Router() {
       home: "/",
       search: "/search",
       messages: "/messages",
-      categories: "/",
-      profile: "/",
+      categories: "/categories",
+      profile: "/profile",
     };
     setLocation(routes[tab] || "/");
   };
 
   const handleAIAssistant = () => {
     toast({
-      title: "AI Assistant",
+      title: "🤖 TradeSphere AI Assistant",
       description: "How can I help you find the perfect supplier or product today?",
     });
     console.log("AI Assistant opened");
   };
 
+  const showHeaderAndNav = !location.startsWith("/search") && 
+                           !location.startsWith("/messages") && 
+                           !location.startsWith("/product/") &&
+                           !location.startsWith("/categories") &&
+                           !location.startsWith("/profile");
+
   return (
     <div className="min-h-screen bg-background">
-      {location !== "/search" && location !== "/messages" && (
+      {showHeaderAndNav && (
         <Header
-          onMenuClick={() => console.log("Menu")}
+          onMenuClick={() => {
+            toast({
+              title: "Menu",
+              description: "Menu functionality coming soon!",
+            });
+          }}
           onSearchClick={() => setLocation("/search")}
           cartCount={3}
           notificationCount={5}
         />
       )}
 
-      <main className={location !== "/search" && location !== "/messages" ? "pt-0" : ""}>
+      <main className={showHeaderAndNav ? "pt-0" : ""}>
         <Switch>
           <Route path="/" component={HomePage} />
           <Route path="/search" component={SearchPage} />
           <Route path="/messages" component={MessagesPage} />
+          <Route path="/product/:id" component={ProductDetailPage} />
+          <Route path="/categories" component={CategoriesPage} />
+          <Route path="/profile" component={ProfilePage} />
           <Route component={NotFound} />
         </Switch>
       </main>

@@ -11,7 +11,7 @@ interface HeaderProps {
 
 export default function Header({ onMenuClick, onSearchClick, cartCount = 0, notificationCount = 0 }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm">
       <div className="flex h-14 items-center gap-2 px-4">
         <Button 
           variant="ghost" 

@@ -1,0 +1,223 @@
+1. Home Page (Buyer & Supplier Dashboards)
+ 
+Now fully redesigned like Alibaba’s homepage, but optimized for mobile and app view.
+All elements are interactive, dynamic, and linked to real flows.
+ 
+Key Enhancements
+ 
+✅ Global Navigation Bar
+ 
+Dynamic search bar with text/voice/image AI input
+ 
+Category dropdown menu with icons
+ 
+Cart, Notifications, and Profile quick icons
+ 
+✅ Top Banners
+ 
+Auto-scrolling promotional banners with CTAs
+ 
+Clickable links to campaigns or product categories
+ 
+✅ Category Explorer Section
+ 
+Horizontal and grid-style category browsing
+ 
+Category cards clickable → opens filtered product list
+ 
+Subcategories open as expandable chips or overlay
+ 
+✅ Recommended For You
+ 
+AI-generated recommendations based on browsing & RFQs
+ 
+Each card opens detailed product view
+ 
+✅ Flash Deals / Trending Products
+ 
+Countdown timer
+ 
+“Buy Now” or “Inquire Now” buttons functional
+ 
+✅ Supplier Highlights
+ 
+Verified supplier list (badges: Gold, Verified, Premium)
+ 
+“Message Supplier” button → opens chat directly
+ 
+“View Store” → supplier profile
+ 
+✅ Recently Viewed
+ 
+Persistent browsing history with AsyncStorage
+ 
+✅ AI Trade Insights Widget
+ 
+Real-time trade trends, top searched categories, and popular regions
+ 
+✅ TradeSphere AI Assistant (Persistent FAB Button)
+ 
+Floating button available on every screen
+ 
+Users can ask AI to:
+ 
+Find suppliers or buyers
+ 
+Compare product prices
+ 
+Suggest trending items
+ 
+Negotiate prices
+ 
+Now enhanced with contextual understanding and voice chat support
+ 
+✅ Footer Section
+ 
+Quick links: About, Contact, Help, Terms, Privacy
+ 
+Mini stats (Total Trades, Active Users, etc.)
+ 
+User Experience
+ 
+Every image, title, and CTA is clickable.
+ 
+Smooth animations for transitions.
+ 
+Dynamic scrolling banners and horizontal lists.
+ 
+Works responsively on mobile, tablet, and web.
+ 
+🔍 2. Search Page (Advanced Multi-Modal AI Search)
+ 
+Inspired by Alibaba’s universal search experience — faster, smarter, and AI-enhanced.
+ 
+Core Functionalities
+ 
+✅ Search Input Bar
+ 
+Text, voice, and image search (AI-powered visual recognition)
+ 
+Autocomplete + recent search history
+ 
+✅ Suggested Keywords
+ 
+AI-based suggestions as user types
+ 
+✅ Search Filters & Sorting
+ 
+Filters: Category, Country, Supplier Type, MOQ, Price Range, Certification
+ 
+Sort By: Relevance, Newest, Price (Low→High/High→Low), Rating
+ 
+✅ Search Results
+ 
+Product cards with:
+ 
+Image carousel
+ 
+Price range
+ 
+MOQ
+ 
+Verified badge
+ 
+Contact Supplier / Save buttons
+ 
+Supplier name clickable → opens supplier profile
+ 
+✅ AI Smart Refinement
+ 
+“Refine Results” chip → AI refines based on user intent
+ 
+✅ Voice Search Enhancement
+ 
+Real-time audio-to-text recognition
+ 
+Instant results on speech end
+ 
+Additional Planned AI Feature
+ 
+🧠 Conversational Search Mode
+ 
+Chat-like interface to find specific items through AI discussion
+ 
+Example: “Find verified suppliers of electric scooters in India under $500 MOQ 10”
+ 
+💬 3. Messages & Chat System
+ 
+A complete modern messaging suite, upgraded to rival WhatsApp Business + Alibaba chat.
+ 
+Major Upgrades
+ 
+✅ Chat List Page
+ 
+Displays active conversations
+ 
+Shows online/offline status, last message preview, unread badges
+ 
+Swipe left to delete/archive
+ 
+Floating “New Message” button → choose supplier/buyer to start chat
+ 
+✅ Individual Chat Page
+ 
+Rich, attractive UI with glassmorphism & gradient message bubbles
+ 
+Features:
+ 
+Text, emoji, image, and file messages
+ 
+Voice messages (record + send)
+ 
+Typing indicator
+ 
+Message delivery and seen status
+ 
+Scrollable conversation history
+ 
+Timestamp grouping
+ 
+Product card preview inside chat
+(e.g., “You’re discussing: Stainless Steel Mixer”)
+ 
+Quick Actions:
+ 
+“Negotiate Price” → opens Smart Negotiation Bot
+ 
+“View Product” → navigates to product page
+ 
+“Schedule Call” → opens meeting modal (simulation)
+ 
+✅ AI Chat Assistant Integration
+ 
+Suggests auto-replies
+ 
+Detects tone (business-friendly messages)
+ 
+Can summarize last chat
+ 
+Can recommend similar suppliers or products from chat context
+ 
+Additional UX Elements
+ 
+Animated gradient header (supplier/buyer name, status)
+ 
+Swipe-down gesture to minimize chat
+ 
+Haptic feedback for message send events
+ 
+ 
+🧠 AI & Smart Automation Enhancements
+ 
+TradeSphere AI Assistant (Core Brain) upgraded with:
+ 
+Multilingual search understanding (auto-detect input language)
+ 
+AI negotiation intelligence (suggest price based on product trend data)
+ 
+Context-aware recommendations (considers chat, RFQs, and saved items)
+ 
+Visual search training (identifies products from uploaded photos)
+ 
+Smart lead suggestions for suppliers based on buyer activity
+ 

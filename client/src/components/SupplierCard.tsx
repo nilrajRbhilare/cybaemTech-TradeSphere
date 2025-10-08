@@ -32,7 +32,7 @@ export default function SupplierCard({
   const initials = name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
   
   return (
-    <Card className="hover-elevate active-elevate-2" data-testid={`supplier-${id}`}>
+    <Card className="hover-elevate active-elevate-2 transition-all duration-300 hover:shadow-lg" data-testid={`supplier-${id}`}>
       <CardContent className="p-4">
         <div className="flex items-start gap-3 mb-4">
           <Avatar className="h-12 w-12">
